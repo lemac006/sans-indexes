@@ -1,0 +1,9 @@
+# NIVEL 3 — DOAR DUPĂ CE AI UN LAUNCHER NOU (Projectivy Launcher sau FLauncher din Play Store)
+# și după ce `tvtool.py launcher` a confirmat că butonul Home deschide launcherul nou.
+# Scriptul refuză să dezactiveze launcherul Google dacă Home nu duce în altă parte (altfel rămâi fără ecran principal).
+# Ordinea contează: întâi launcherul, apoi motoarele lui de recomandări.
+# Testat pe 49PUS7502, 55OLED903 și 65PUS8102 (sursa: https://github.com/Gathin23/cleanyourtv)
+
+com.google.android.tvlauncher                         # Ecranul principal Android TV (consumă ~100 MB RAM)
+com.google.android.tvrecommendations                 # Rândurile de recomandări ale launcherului
+com.google.android.leanbacklauncher.recommendations  # Recomandări vechi (Leanback)

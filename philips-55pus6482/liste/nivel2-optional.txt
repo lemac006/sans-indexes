@@ -1,0 +1,45 @@
+# NIVEL 2 — OPȚIONAL: aplicații preinstalate. Pierzi aplicația respectivă, nimic altceva.
+# Scriptul te întreabă pe rând; răspunde „n” la ce folosești.
+# Surse: listele philips-65pus8102 și philips-55pus7363 din https://github.com/Gathin23/cleanyourtv
+#
+# NU sunt aici (intenționat): Netflix, YouTube, Play Store, Chromecast, browserul HbbTV
+# (org.droidtv.nettvbrowser, butonul roșu) și ajutorul Philips (org.droidtv.eum, de el depinde meniul Sources).
+
+# Galeria veche de aplicații Philips („Philips TV Collection”), înlocuită de Play Store
+org.droidtv.nettv.market             # Galeria „Philips TV Collection”
+org.droidtv.nettvapps                # Managerul de aplicații NetTV
+org.droidtv.nettv_launcherapp        # Intrarea NetTV din meniu (dacă o aplicație de televiziune nu mai pornește, reactiveaz-o)
+
+# Aplicații web NetTV preinstalate (etichetele citite din APK-uri de sursa de mai sus)
+org.droidtv.nettvapp1814             # ARTE
+org.droidtv.nettvapp1984             # Dailymotion
+org.droidtv.nettvapp20004410         # Couchplay Games
+org.droidtv.nettvapp20004412         # Blockbuster Nordic
+org.droidtv.nettvapp3073             # Cinetrailer
+org.droidtv.nettvapp4546             # Megogo HD
+org.droidtv.nettvapp4649             # SF Anytime
+org.droidtv.nettvapp4655             # Deezer
+org.droidtv.nettvapp4771             # Divan.TV
+org.droidtv.nettvapp5225             # Filmbox Live
+org.droidtv.nettvapp5251             # Min Bio
+org.droidtv.nettvapp5326             # Toon Goggles
+org.droidtv.nettvapp5512             # Fishing TV
+
+# Aplicații preinstalate
+com.gameloft.android.HEP.GloftANHP   # Joc Gameloft preinstalat
+com.ted.android.tv                   # TED
+com.opera.sdk.example                # Aplicație demo Opera TV SDK (inutilă)
+com.google.android.music             # Google Play Music (serviciu închis de Google)
+com.google.android.videos            # Google Play Filme și TV
+com.google.android.play.games        # Google Play Jocuri
+com.amazon.amazonvideo.livingroom    # Prime Video (răspunde „n” dacă îl folosești)
+
+# Asistenți vocali: butonul de microfon de pe telecomandă nu mai face nimic după dezactivare
+com.google.android.katniss           # Google Assistant / căutare vocală
+org.droidtv.amazonalexa              # Alexa
+
+# Doi colectori Philips care cer permisiunea TV_INPUT_HARDWARE. Scriptul îi SARE implicit.
+# Îi dezactivează doar cu opțiunea --permite-tvinput și doar dacă verifică întâi că nu furnizează
+# nicio intrare TV (tuner/HDMI). Testat cu succes pe 55PUS7363 și 55OLED903; refuzat de prudență pe 49PUS7502.
+org.droidtv.usagelogger              # Statistici de pornire, apăsări de taste, telemetrie panou
+org.droidtv.demome                   # Aplicația de demonstrație pentru magazin

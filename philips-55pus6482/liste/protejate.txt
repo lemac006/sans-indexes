@@ -1,0 +1,48 @@
+# PACHETE PROTEJATE — tvtool.py refuză să le dezactiveze, chiar dacă ajung din greșeală într-o listă.
+# În plus, refuză orice pachet care începe cu: android., com.android., com.mediatek., org.droidtv.ambi, org.droidtv.hue
+#
+# Surse: antetele listelor din https://github.com/Gathin23/cleanyourtv (TPM171E și Philips Android 11)
+# și https://tvdebloat.com/data/sources/philips-50pus8517.txt
+
+# Tuner, canale, surse, telecomandă (TPM171E)
+org.droidtv.playtv                   # Aplicația Live TV
+org.droidtv.xtv                      # Motorul TV
+org.droidtv.GlobalKey                # Tastele globale ale telecomenzii
+org.droidtv.tvsystemui               # Interfața de sistem TV
+org.droidtv.settings                 # Setările Philips
+com.mediatek.tvinput                 # Intrările TV (tuner, HDMI)
+com.mediatek.tunerservice            # Serviciul tuner
+com.mediatek.agent                   # Agent MediaTek (apare ca furnizor de intrări TV)
+org.droidtv.nettvbrowser             # Motorul HbbTV (butonul roșu) și aplicațiile web
+org.droidtv.eum                      # Ajutorul Philips; fără el meniul Sources se închide imediat (50PUS7303)
+
+# Numite pe platforma Philips Android 11 (protejate și aici, dacă există)
+org.droidtv.channels                 # Canale + meniul Sources
+org.droidtv.epgdata                  # Date ghid TV
+org.droidtv.teletext                 # Teletext
+org.droidtv.ci                       # Modul CI (card TV)
+org.droidtv.hdmiservice              # Serviciul HDMI
+org.droidtv.euinstallertc            # Instalare canale cablu/terestru
+org.droidtv.euinstallersat           # Instalare canale satelit
+org.droidtv.tvpowermanagerservice    # Managementul alimentării
+org.droidtv.homeintentresolver       # Butonul Home
+org.droidtv.oad                      # Actualizări prin antenă
+org.droidtv.devicesetup              # Configurare
+org.droidtv.networkwizard            # Configurare rețea
+org.droidtv.contentexplorer          # Redare de pe USB
+org.droidtv.aurora                   # Fără el, motorul TV reîncearcă la nesfârșit
+org.droidtv.nettvregistration        # Sursele se contrazic (pe Android 11 ține de actualizări) — păstrat din prudență
+org.droidtv.epg                      # Ghidul TV
+org.droidtv.launcher                 # Netestat pe TPM171E
+org.droidtv.dlna                     # Redare din rețea
+org.droidtv.ipcontrol                # Control prin rețea (JointSpace, Home Assistant)
+
+# Google și sistem
+com.google.android.gms               # Google Play Services
+com.google.android.gsf               # Google Services Framework
+com.android.vending                  # Magazin Play
+com.google.android.apps.mediashell   # Chromecast integrat (și „Pornire cu Chromecast”)
+com.google.android.tv.remote.service # Serviciul telecomenzii
+
+# Notă: launcherul Google (com.google.android.tvlauncher) nu e aici, dar are o protecție separată în cod:
+# e dezactivat numai dacă butonul Home duce deja la alt launcher instalat.
