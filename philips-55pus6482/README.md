@@ -128,8 +128,36 @@ Toate rezultatele de debloat sunt impresii ale unor proprietari individuali, nu 
 
 ### Pasul 2: diagnosticul automat cu `tvtool` (15 minute)
 
-**Pregătire pe calculator (o singură dată):**
-1. Instalează **Python 3.8 sau mai nou**. Pe Windows, din Microsoft Store („Python 3.12”) sau de pe
+Ai nevoie de un calculator (Mac, Windows sau Linux) conectat la **aceeași rețea** ca televizorul.
+
+**Pregătire pe Mac (o singură dată):**
+1. Deschide **Terminal**: apasă Cmd + Spațiu, scrie „Terminal” și apasă Enter.
+2. **Python:** scrie `python3 --version` și apasă Enter.
+   - Dacă apare un număr de versiune (3.8 sau mai mare), e gata.
+   - Dacă macOS îți propune să instalezi „instrumentele pentru linia de comandă” (Command Line Tools), apasă
+     **Instalează** și așteaptă câteva minute. Ele includ Python 3.
+   - Alternativ, instalează Python de pe [python.org](https://www.python.org/downloads/macos/).
+3. **Unealta:** pe GitHub, butonul **Code > Download ZIP**. Safari dezarhivează singur fișierul în Descărcări
+   (Downloads), în folderul `sans-indexes-main`.
+4. **adb:** descarcă „SDK Platform-Tools for Mac” de pe
+   [developer.android.com](https://developer.android.com/tools/releases/platform-tools). Mută folderul
+   `platform-tools` din arhivă **în folderul `philips-55pus6482`**. Dacă folosești Homebrew, merge și
+   `brew install --cask android-platform-tools`.
+5. În Terminal, intră în folder:
+   ```
+   cd ~/Downloads/sans-indexes-main/philips-55pus6482
+   ```
+6. Pe Mac scrie **`python3`** în loc de `python` în toate comenzile de mai jos.
+
+Posibile ferestre pe Mac:
+- **„Terminal dorește să găsească dispozitive în rețeaua locală”** (macOS 15 și mai nou): apasă **Permite**. Dacă ai
+  refuzat și primești „No route to host”: Setări sistem > Confidențialitate și securitate > Rețea locală >
+  activează Terminal.
+- **„adb nu poate fi deschis”**: Setări sistem > Confidențialitate și securitate > **Deschide oricum**, apoi
+  rulează comanda din nou.
+
+**Pregătire pe Windows (o singură dată):**
+1. Instalează **Python 3.8 sau mai nou**, din Microsoft Store („Python 3.12”) sau de pe
    [python.org](https://www.python.org/downloads/), bifând „Add Python to PATH”.
 2. Descarcă acest folder: pe GitHub, butonul **Code > Download ZIP**, apoi dezarhivează folderul `philips-55pus6482`.
 3. Descarcă [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) și dezarhivează-l
@@ -143,8 +171,8 @@ Toate rezultatele de debloat sunt impresii ale unor proprietari individuali, nu 
    Portul se deschide doar după o repornire reală, nu după standby.
 4. Află IP-ul televizorului: Setări > Rețea > Vizualizare setări rețea.
 
-**Rulare** (într-un terminal deschis în folderul `philips-55pus6482`; pe Windows poți scrie `tvtool` în loc de
-`python tvtool.py`):
+**Rulare** (într-un terminal deschis în folderul `philips-55pus6482`; pe Mac scrie `python3`, iar pe Windows
+poți scrie `tvtool` în loc de `python tvtool.py`):
 
 ```
 python tvtool.py conectare 192.168.1.50
@@ -288,7 +316,7 @@ același firmware** (65PUS8102, 55PUS7503, 50PUS7303, 49PUS7502, 55PUS7363, 55OL
 Cazuri concrete evitate: dezactivarea `org.droidtv.eum` strică meniul Sources, iar `org.droidtv.nettvbrowser`
 strică butonul roșu HbbTV.
 
-**Teste:** `python3 -m unittest discover -s teste -v` (30 de teste, cu un ADB simulat care imită un Philips TPM171E).
+**Teste:** `python3 -m unittest discover -s teste -v` (32 de teste, cu un ADB simulat care imită un Philips TPM171E).
 
 ---
 
