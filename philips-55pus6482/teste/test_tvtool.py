@@ -146,6 +146,12 @@ class TestListe(unittest.TestCase):
         self.assertEqual(tvtool.versiuni_firmware("[ver]: [003.000.173.001]\n[ip]: [192.168.100.150]"),
                          ["003.000.173.001"])
 
+    def test_cai_adb_pe_mac(self):
+        cai = tvtool.cai_adb_obisnuite("darwin")
+        self.assertIn("/opt/homebrew/bin/adb", cai)
+        self.assertIn("/usr/local/bin/adb", cai)
+        self.assertTrue(any(c.endswith("Library/Android/sdk/platform-tools/adb") for c in cai))
+
     def test_componente_format_detaliat(self):
         text = ("1 activities found:\n  Activity #0:\n    ActivityInfo:\n      name=com.x.Home\n"
                 "      packageName=com.x\n      enabled=true\n")
@@ -360,6 +366,13 @@ class TestAlte(BazaTest):
                            encoding="utf-8", env=env)
         self.assertEqual(p.returncode, 3)
         self.assertIn("platform-tools", p.stdout)
+
+    def test_cale_adb_explicita_inexistenta(self):
+        env = dict(os.environ, TVTOOL_REZULTATE=str(self.rezultate))
+        p = subprocess.run([sys.executable, str(TVTOOL), "diagnostic", "--adb", "/nu/exista/adb"],
+                           capture_output=True, text=True, encoding="utf-8", env=env)
+        self.assertEqual(p.returncode, 3)
+        self.assertIn("Nu găsesc adb la calea dată", p.stdout)
 
 
 if __name__ == "__main__":

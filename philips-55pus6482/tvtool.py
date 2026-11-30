@@ -65,7 +65,11 @@ MESAJ_ADB_LIPSA = """\
 Nu găsesc programul adb.
   1. Descarcă „SDK Platform-Tools” de la https://developer.android.com/tools/releases/platform-tools
   2. Dezarhivează-l lângă acest script, astfel încât să existe folderul „platform-tools”.
-  (Sau pune adb în PATH, sau dă calea cu --adb.)"""
+  (Sau pune adb în PATH, sau dă calea cu --adb. Pe Mac cu Homebrew: brew install --cask android-platform-tools)"""
+
+MESAJ_MAC_RETEA_LOCALA = """\
+  - Pe Mac (macOS 15 sau mai nou), Terminalul are nevoie de permisiunea pentru rețeaua locală:
+    Setări sistem > Confidențialitate și securitate > Rețea locală > activează Terminal."""
 
 MESAJ_NEAUTORIZAT = """\
 Televizorul nu a autorizat încă acest calculator.
@@ -226,8 +230,27 @@ class Adb:
         return "absent"
 
 
+def cai_adb_obisnuite(platforma: str = sys.platform) -> list[str]:
+    """Locuri unde adb ajunge des fără să fie în PATH (Homebrew, Android Studio)."""
+    if platforma == "darwin":
+        return [
+            "/opt/homebrew/bin/adb",  # Homebrew pe Apple Silicon
+            "/usr/local/bin/adb",     # Homebrew pe Intel
+            str(Path.home() / "Library/Android/sdk/platform-tools/adb"),
+        ]
+    if platforma.startswith("win"):
+        local = os.environ.get("LOCALAPPDATA", "")
+        return [str(Path(local) / "Android/Sdk/platform-tools/adb.exe")] if local else []
+    return [str(Path.home() / "Android/Sdk/platform-tools/adb")]
+
+
 def gaseste_adb(cale: str | None) -> str:
-    candidati = [c for c in (cale, os.environ.get("ADB")) if c]
+    if cale:
+        if Path(cale).is_file():
+            return cale
+        print(f"Nu găsesc adb la calea dată: {cale}")
+        raise SystemExit(3)
+    candidati = [c for c in (os.environ.get("ADB"),) if c]
     exe = "adb.exe" if os.name == "nt" else "adb"
     candidati.append(str(ROOT / "platform-tools" / exe))
     for c in candidati:
@@ -236,8 +259,15 @@ def gaseste_adb(cale: str | None) -> str:
     din_path = shutil.which("adb")
     if din_path:
         return din_path
+    for c in cai_adb_obisnuite():
+        if Path(c).is_file():
+            return c
     print(MESAJ_ADB_LIPSA)
     raise SystemExit(3)
+
+
+def mesaj_fara_conexiune() -> str:
+    return MESAJ_FARA_CONEXIUNE + ("\n" + MESAJ_MAC_RETEA_LOCALA if sys.platform == "darwin" else "")
 
 
 def normalizeaza_tv(tv: str) -> str:
@@ -278,7 +308,7 @@ def alege_dispozitiv(exe: str, tv: str | None) -> Adb:
         print(MESAJ_NEAUTORIZAT)
         raise SystemExit(2)
     if stare != "device":
-        print(MESAJ_FARA_CONEXIUNE)
+        print(mesaj_fara_conexiune())
         raise SystemExit(2)
     return adb
 
@@ -402,7 +432,7 @@ def cmd_conectare(exe: str, args: argparse.Namespace) -> int:
         print(MESAJ_NEAUTORIZAT)
         return 2
     if stare != "device":
-        print(MESAJ_FARA_CONEXIUNE)
+        print(mesaj_fara_conexiune())
         return 2
     fisier_ultimul_tv().write_text(serial + "\n", encoding="utf-8")
     model = adb.prop("ro.product.model")
