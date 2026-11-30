@@ -1,0 +1,18 @@
+# NIVEL 1 — SIGUR: telemetrie, promoții, tutoriale.
+# Nu pierzi nicio funcție pe care o folosești. Dezactivate fără probleme raportate pe mai multe
+# televizoare de pe aceeași platformă (TPM171E / PH7M_EU_5596, Android TV 8.0, firmware 107.001.143.000):
+# 65PUS8102, 55PUS7503, 50PUS7303, 49PUS7502, 55PUS7363, 55OLED903.
+# Sursa principală: https://github.com/Gathin23/cleanyourtv/tree/main/examples (listele philips-*)
+#
+# Format: un pachet pe linie, comentariul după „#”. Pune „#” în fața unei linii ca să o sari.
+
+com.google.android.feedback          # Google „Market Feedback Agent” (trimite rapoarte la Google)
+com.google.android.tvtutorials       # Tutorialele Android TV de la prima pornire
+com.google.android.partnersetup      # Google Partner Setup (configurare inițială de fabrică)
+org.droidtv.nettvrecommender         # Rândul Philips „Top Picks” / recomandări NetTV
+org.droidtv.candeebug                # Telemetrie Philips „DAC” (trimite statistici)
+org.droidtv.gel                      # Colector de statistici „GEL” (rulează în procesul candeebug; se dezactivează împreună)
+org.droidtv.tv.frameworklogger       # Trimite la Philips motivele repornirilor și istoricul actualizărilor
+tv.inscape.tvclient.inscapeacr       # Inscape ACR: recunoaște ce se vede pe ecran (inclusiv pe HDMI)
+org.droidtv.sticker                  # Etichete demo pentru magazin
+org.droidtv.twittershare             # Partajare pe Twitter
